@@ -144,7 +144,7 @@
     vCol = vec4(col, alpha * uAlpha);
   }`;
   const FS = `precision mediump float; varying vec4 vCol;
-  void main() { float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .08, d); gl_FragColor = vec4(vCol.rgb * a * vCol.a, 0.); }`;
+  void main() { float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .08, d); float o = a * vCol.a; gl_FragColor = vec4(min(vCol.rgb, 1.) * o, o); }`; // 색이 알파를 넘지 않게(넘으면 사파리에서는 아무것도 안 보인다)
   function initGL() {
     try { gl = glc.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
     if (!gl) return;
