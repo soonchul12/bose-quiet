@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiet — QuietComfort Ultra Headphones 콘셉트</title>
+<meta name="description" content="Bose QuietComfort Ultra Headphones(2세대)를 소재로 한 비공식 인터랙티브 콘셉트 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="gate">
+  <div class="g-wave" id="gWave" aria-hidden="true"></div>
+  <p class="g-name">QuietComfort Ultra Headphones</p>
+  <p class="g-load" id="gLoad">000</p>
+  <div class="g-go" id="gGo">
+    <button type="button" id="goSound">소리 켜고 시작</button>
+    <button type="button" id="goMute" class="ghost">소리 없이</button>
+    <p>헤드폰 권장</p>
+  </div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<!-- 색상: 가로로 흐른다 -->
+<div id="colors" aria-hidden="true"><div class="c-track" id="cTrack"></div></div>
+
+<!-- 순간들: 위에서 쏟아지는 사진 -->
+<div id="drop" aria-hidden="true"></div>
+
+<!-- 마우스가 지나간 자리에 남는 사진 -->
+<div id="trail" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="mark" href="#top"><i></i>QuietComfort Ultra Headphones</a>
+  <span class="note">비공식 콘셉트</span>
+  <button type="button" id="sound" aria-pressed="false">소리 켜기</button>
+</header>
+
+<main id="copy"></main>
+
+<!-- 모드 표시 -->
+<div id="modes" aria-hidden="true"><span data-m="aware">Aware</span><i><b id="modeKnob"></b></i><span data-m="quiet">Quiet</span></div>
+
+<!-- 숫자 -->
+<div id="specs" aria-hidden="true"></div>
+
+<!-- 소리 눈금 -->
+<aside id="meter" aria-hidden="true"><span id="hudScene"></span><div class="m-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></aside>
+<p id="hudHint" aria-hidden="true"></p>
+
+<div class="trk" data-scenes="noise,hero"></div>
+<section class="doc" id="docA"></section>
+<div class="trk" data-scenes="dive,immersive,modes"></div>
+<section class="doc" id="docB"></section>
+<div class="trk" data-scenes="inside,specs,colors"></div>
+<section class="doc" id="docC"></section>
+<div class="trk" data-scenes="drop,end"></div>
+<section class="doc" id="docD"></section>
+
+<script src="points.js"></script>
+<script src="content.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
